@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine Special 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff4e8b, #ff99cc);
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 10px;
+}
+
+.profile-btn {
+    background: white;
+    color: #ff4e8b;
+}
+
+.calc-btn {
+    background: #fff;
+    color: #ff4e8b;
+}
+
+.profile {
+    display: none;
+    background: white;
+    color: black;
+    width: 300px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.profile img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.close-btn {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    color: red;
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    margin: 10px;
+    width: 200px;
+}
+
+.result {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.valentine-box {
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Valentine Special 💖</h1>
+
+<button class="profile-btn" onclick="openProfile()">View Profile</button>
+
+<div class="profile" id="profileBox">
+    <span class="close-btn" onclick="closeProfile()">❌</span>
+    <img src="yourphoto.jpg" alt="Profile Photo">
+    <h2>Bajrang Tard</h2>
+    <p><b>Instagram:</b> 
+        <a href="https://instagram.com/bajrang_tard7" target="_blank">
+        @bajrang_tard7
+        </a>
+    </p>
+    <p><b>Hobbies:</b> Travelling, Listening Music</p>
+</div>
+
+<hr style="margin:30px; border:1px solid white;">
+
+<h2>❤️ Love Calculator ❤️</h2>
+
+<p>Your Name: <b>Bajrang Tard</b></p>
+<input type="text" id="otherName" placeholder="Enter other name">
+<br>
+<button class="calc-btn" onclick="calculateLove()">Calculate Love</button>
+
+<div class="result" id="loveResult"></div>
+
+<div class="valentine-box">
+    <h2>💌 Will you be my Valentine? 💌</h2>
+    <button onclick="yesAnswer()">Yes 💖</button>
+    <button onclick="noAnswer()">No 😢</button>
+</div>
+
+<script>
+function openProfile() {
+    document.getElementById("profileBox").style.display = "block";
+}
+
+function closeProfile() {
+    document.getElementById("profileBox").style.display = "none";
+}
+
+function calculateLove() {
+    var name1 = "Bajrang Tard";
+    var name2 = document.getElementById("otherName").value;
+
+    if(name2 === "") {
+        alert("Please enter other name!");
+        return;
+    }
+
+    var loveScore = Math.floor(Math.random() * 101);
+    document.getElementById("loveResult").innerHTML =
+        "💘 Love between " + name1 + " & " + name2 +
+        " is " + loveScore + "% 💘";
+}
+
+function yesAnswer() {
+    alert("Yayyyyy 💖🥰 Happy Valentine!");
+}
+
+function noAnswer() {
+    alert("Oh no 😢 I will try again!");
+}
+</script>
+
+</body>
+</html>
